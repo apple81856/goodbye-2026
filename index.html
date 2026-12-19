@@ -1,1 +1,670 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>告別 2026 · Hello 2027</title><meta property="og:title" content="Goodbye 2026 · Hello 2027"><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#34496c,#111827);color:white;font:18px/1.6 system-ui;min-height:100dvh;display:grid;place-items:center;text-align:center;overflow-x:hidden}main{width:min(94%,620px);padding:24px}h1{font-size:clamp(38px,9vw,70px);line-height:1.1;color:#ffe2a1}small{display:block;color:#cbd5e1}button,a{display:inline-block;border:0;border-radius:30px;background:#ffe2a1;color:#172033;padding:15px 25px;font:inherit;cursor:pointer;margin:10px;text-decoration:none}textarea{width:100%;min-height:150px;border-radius:18px;background:#ffffff12;color:white;padding:18px;font:inherit}.truck{font-size:80px;display:inline-block}.go{animation:drive 2.5s ease-in forwards}@keyframes drive{to{transform:translateX(120vw);opacity:0}}</style><main><p>✦　✧　✦</p><section id="s0"><h1>告別 2026<br>Hello 2027</h1><p>把不開心留在今年，把希望帶往明天。<small>Leave the weight behind. Carry hope into tomorrow.</small></p><button onclick="show(1)">開始旅程 · Begin</button></section><section id="s1" hidden><h2>你想放下什麼？</h2><p>What would you like to let go of?</p><textarea id="note" maxlength="2000" placeholder="只寫給自己 · Just for yourself"></textarea><small>文字不會上傳 · Your words stay private.</small><button onclick="show(2)">裝進垃圾車 · Let it go</button></section><section id="s2" hidden><h2>讓過去離開吧</h2><div class="truck" id="truck">🚛</div><div><button id="release" onclick="release()">送走 2026 · Release</button></div></section><section id="s3" hidden><h1>你好，2027！</h1><p>願你帶著希望，走向新的開始。<small>May your next chapter be filled with hope.</small></p><button onclick="share()">分享給朋友 · Share</button><a id="x" target="_blank" rel="noopener">分享至 X</a><button onclick="show(0)">再走一次 · Restart</button><small id="status"></small></section><small>免費參加 · Free for everyone</small></main><script>const el=id=>document.getElementById(id);function show(n){for(let i=0;i<4;i++)el('s'+i).hidden=i!==n;if(n===0){el('truck').classList.remove('go');el('release').disabled=false}}function release(){el('release').disabled=true;el('note').value='';el('truck').classList.add('go');try{let a=new AudioContext();[220,330,440,660].forEach((f,i)=>{let o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.18;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.35)})}catch(e){}setTimeout(()=>show(3),2500)}const msg='告別 2026，迎接 2027！';el('x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent(location.href);async function share(){try{if(navigator.share)await navigator.share({title:document.title,text:msg,url:location.href});else{await navigator.clipboard.writeText(location.href);el('status').textContent='已複製連結 · Link copied'}}catch(e){el('status').textContent='請直接分享網址 · Share the page URL'}}</script></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>告別 2026 · Hello 2027</title>
+  <meta property="og:title" content="Goodbye 2026 · Hello 2027">
+  <meta name="description" content="把不開心留在今年，把希望帶往明天。Leave the weight behind. Carry hope into tomorrow.">
+  <style>
+    :root {
+      --bg-deep: #3b0710;
+      --bg-mid: #7a1420;
+      --bg-glow: #b4232f;
+      --card: rgba(58, 8, 16, 0.82);
+      --card-border: rgba(240, 196, 92, 0.55);
+      --gold: #f0c45c;
+      --gold-soft: #ffe7a3;
+      --cream: #fff6e8;
+      --muted: #f3d7b0;
+      --ink: #3b0a10;
+      --input: rgba(255, 236, 196, 0.1);
+      --shadow: 0 18px 50px rgba(20, 2, 6, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--cream);
+      font: 18px/1.6 system-ui, "Noto Sans TC", "PingFang TC", sans-serif;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -10%, #d4453a 0%, transparent 46%),
+        radial-gradient(ellipse at 80% 110%, #8a1c24 0%, transparent 42%),
+        linear-gradient(165deg, var(--bg-mid), var(--bg-deep) 58%, #22050a);
+    }
+
+    body.celebrate {
+      background:
+        radial-gradient(ellipse at 50% 0%, #e8b84a 0%, transparent 38%),
+        radial-gradient(ellipse at 20% 100%, #c4333a 0%, transparent 40%),
+        linear-gradient(165deg, #9a1d28, #4a0b14 55%, #2a060c);
+    }
+
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .lanterns {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .lantern {
+      position: absolute;
+      top: -8px;
+      width: 28px;
+      height: 38px;
+      border-radius: 14px 14px 16px 16px;
+      background: radial-gradient(circle at 50% 40%, #ffdf8a, #d12b32 62%, #8d141c);
+      box-shadow: 0 0 18px rgba(240, 196, 92, 0.55);
+      animation: sway 4.8s ease-in-out infinite;
+    }
+
+    .lantern::before,
+    .lantern::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+    }
+
+    .lantern::before {
+      top: -10px;
+      width: 2px;
+      height: 12px;
+    }
+
+    .lantern::after {
+      bottom: -10px;
+      width: 8px;
+      height: 10px;
+      border-radius: 0 0 4px 4px;
+      background: #c9a227;
+    }
+
+    .lantern:nth-child(1) { left: 6%; animation-delay: 0s; }
+    .lantern:nth-child(2) { left: 16%; top: 18px; animation-delay: .6s; width: 22px; height: 30px; }
+    .lantern:nth-child(3) { right: 6%; left: auto; top: 58px; animation-delay: 1.1s; }
+    .lantern:nth-child(4) { right: 16%; left: auto; top: 72px; animation-delay: 1.7s; width: 22px; height: 30px; }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .topbar {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+    }
+
+    main {
+      position: relative;
+      z-index: 3;
+      width: min(94%, 620px);
+      padding: 56px 0 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 22px 18px 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-size: clamp(36px, 9vw, 68px);
+      line-height: 1.1;
+      color: var(--gold-soft);
+      margin: 8px 0 12px;
+      text-shadow: 0 2px 18px rgba(240, 196, 92, 0.28);
+    }
+
+    h2 {
+      color: var(--gold-soft);
+      margin: 8px 0;
+    }
+
+    p { margin: 10px 0; }
+
+    small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .spark {
+      color: var(--gold);
+      letter-spacing: 10px;
+      margin: 0 0 8px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0 6px;
+    }
+
+    .countdown div {
+      background: rgba(240, 196, 92, 0.12);
+      border: 1px solid rgba(240, 196, 92, 0.38);
+      border-radius: 14px;
+      padding: 8px 4px;
+    }
+
+    .countdown b {
+      display: block;
+      font-size: clamp(22px, 6vw, 32px);
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .countdown span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    #countdown-label { margin-bottom: 4px; }
+
+    button, a.share-x {
+      display: inline-block;
+      border: 0;
+      border-radius: 30px;
+      background: linear-gradient(180deg, #ffe7a3, var(--gold));
+      color: var(--ink);
+      padding: 14px 22px;
+      min-height: 48px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      margin: 8px 6px;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(80, 16, 12, 0.28);
+    }
+
+    button.ghost, .topbar button {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(255, 231, 163, 0.55);
+      box-shadow: none;
+      font-weight: 550;
+    }
+
+    .topbar button {
+      margin: 0;
+      padding: 8px 12px;
+      min-height: 40px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+    button:focus-visible,
+    a.share-x:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--gold-soft);
+      outline-offset: 3px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      border-radius: 18px;
+      border: 1px solid rgba(240, 196, 92, 0.45);
+      background: var(--input);
+      color: var(--cream);
+      padding: 18px;
+      font: inherit;
+      resize: vertical;
+    }
+
+    textarea::placeholder { color: #f0d2a8; }
+
+    .truck {
+      font-size: 80px;
+      display: inline-block;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25));
+    }
+
+    .go { animation: drive 2.5s ease-in forwards; }
+
+    @keyframes drive {
+      to { transform: translateX(120vw); opacity: 0; }
+    }
+
+    .footer-note { margin-top: 14px; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 420px) {
+      main { width: min(96%, 620px); padding-top: 52px; }
+      .card { padding: 18px 12px 14px; border-radius: 22px; }
+      button, a.share-x { width: calc(100% - 12px); margin: 8px 6px; }
+      .topbar button { width: auto; }
+      .countdown { gap: 6px; }
+      .countdown span { font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lantern, .go { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="lanterns" aria-hidden="true">
+    <i class="lantern"></i><i class="lantern"></i><i class="lantern"></i><i class="lantern"></i>
+  </div>
+  <div class="topbar">
+    <button type="button" id="sound" aria-pressed="true">音效開 · Sound on</button>
+  </div>
+  <main>
+    <div class="card">
+      <p class="spark" aria-hidden="true">✦　✧　✦</p>
+      <section id="s0">
+        <h1>告別 2026<br>Hello 2027</h1>
+        <p>把不開心留在今年，把希望帶往明天。<small>Leave the weight behind. Carry hope into tomorrow.</small></p>
+        <small id="countdown-label">距離 2027 · Countdown to 2027</small>
+        <div class="countdown" id="countdown" role="timer" aria-live="polite" aria-atomic="true">
+          <div><b id="cd-d">--</b><span>天 Days</span></div>
+          <div><b id="cd-h">--</b><span>時 Hrs</span></div>
+          <div><b id="cd-m">--</b><span>分 Min</span></div>
+          <div><b id="cd-s">--</b><span>秒 Sec</span></div>
+        </div>
+        <button type="button" onclick="show(1)">開始旅程 · Begin</button>
+      </section>
+      <section id="s1" hidden>
+        <h2>你想放下什麼？</h2>
+        <p>What would you like to let go of?</p>
+        <textarea id="note" maxlength="2000" placeholder="只寫給自己 · Just for yourself"></textarea>
+        <small>文字不會上傳 · Your words stay private.</small>
+        <button type="button" onclick="show(2)">裝進垃圾車 · Let it go</button>
+      </section>
+      <section id="s2" hidden>
+        <h2>讓過去離開吧</h2>
+        <div class="truck" id="truck">🚛</div>
+        <div><button type="button" id="release" onclick="release()">送走 2026 · Release</button></div>
+      </section>
+      <section id="s3" hidden>
+        <h1>你好，2027！</h1>
+        <p>願你帶著希望，走向新的開始。<small>May your next chapter be filled with hope.</small></p>
+        <button type="button" onclick="share()">分享給朋友 · Share</button>
+        <a class="share-x" id="x" target="_blank" rel="noopener">分享至 X</a>
+        <button type="button" class="ghost" onclick="show(0)">再走一次 · Restart</button>
+        <small id="status"></small>
+      </section>
+      <small class="footer-note">免費參加 · Free for everyone</small>
+    </div>
+  </main>
+  <script>
+    const el = id => document.getElementById(id);
+    const NEW_YEAR = new Date(2027, 0, 1, 0, 0, 0, 0);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = matchMedia('(max-width: 720px)').matches || matchMedia('(pointer: coarse)').matches;
+
+    let stage = 0;
+    let releaseTimer = 0;
+    let midnightHandled = false;
+    let soundOn = true;
+    let audioCtx = null;
+    let noiseBuf = null;
+    let celebrating = false;
+    let booted = false;
+
+    function show(n) {
+      stage = n;
+      for (let i = 0; i < 4; i++) el('s' + i).hidden = i !== n;
+      if (n === 0) {
+        clearTimeout(releaseTimer);
+        el('truck').classList.remove('go');
+        el('release').disabled = false;
+        document.body.classList.toggle('celebrate', Date.now() >= NEW_YEAR.getTime());
+      }
+      if (n === 3) enterWelcome(false);
+    }
+
+    function enterWelcome(fromMidnight) {
+      document.body.classList.add('celebrate');
+      startCelebration(fromMidnight ? 1 : 0.72);
+      playFirecrackers(fromMidnight ? 1 : 0.8);
+    }
+
+    function release() {
+      if (el('release').disabled) return;
+      el('release').disabled = true;
+      el('note').value = '';
+      el('truck').classList.add('go');
+      unlockAudio();
+      playFirecrackers(0.55);
+      burstConfetti(mobile ? 28 : 46);
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(() => show(3), reduceMotion ? 400 : 2500);
+    }
+
+    const msg = '告別 2026，迎接 2027！';
+    el('x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(location.href);
+
+    async function share() {
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, text: msg, url: location.href });
+        else {
+          await navigator.clipboard.writeText(location.href);
+          el('status').textContent = '已複製連結 · Link copied';
+        }
+      } catch (e) {
+        el('status').textContent = '請直接分享網址 · Share the page URL';
+      }
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function renderCountdown(ms) {
+      const total = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(total / 86400);
+      const h = Math.floor((total % 86400) / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      el('cd-d').textContent = String(d);
+      el('cd-h').textContent = pad(h);
+      el('cd-m').textContent = pad(m);
+      el('cd-s').textContent = pad(s);
+      el('countdown-label').textContent = total === 0
+        ? '2027 新年快樂 · Happy New Year 2027'
+        : '距離 2027 · Countdown to 2027';
+    }
+
+    function handleMidnight() {
+      if (midnightHandled) return;
+      midnightHandled = true;
+      renderCountdown(0);
+      clearTimeout(releaseTimer);
+      el('note').value = '';
+      if (stage !== 3) show(3);
+      else enterWelcome(true);
+    }
+
+    function tickCountdown() {
+      const remaining = NEW_YEAR.getTime() - Date.now();
+      if (remaining <= 0) {
+        if (!midnightHandled) {
+          if (booted) handleMidnight();
+          else {
+            midnightHandled = true;
+            renderCountdown(0);
+            document.body.classList.add('celebrate');
+          }
+        } else {
+          renderCountdown(0);
+        }
+        return;
+      }
+      renderCountdown(remaining);
+    }
+
+    el('sound').onclick = () => {
+      soundOn = !soundOn;
+      el('sound').setAttribute('aria-pressed', String(soundOn));
+      el('sound').textContent = soundOn ? '音效開 · Sound on' : '音效關 · Sound off';
+      if (soundOn) unlockAudio();
+      else if (audioCtx) audioCtx.suspend().catch(() => {});
+    };
+
+    function unlockAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      if (!noiseBuf) {
+        const len = Math.floor(audioCtx.sampleRate * 0.4);
+        noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      return audioCtx;
+    }
+
+    function crackerPop(ctx, when, loud) {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 700 + Math.random() * 500;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1400 + Math.random() * 2400;
+      bp.Q.value = 0.85;
+      const gain = ctx.createGain();
+      const peak = (loud ? 0.34 : 0.12 + Math.random() * 0.12);
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(peak, when + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.05 + Math.random() * 0.09);
+      src.connect(hp);
+      hp.connect(bp);
+      bp.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(when);
+      src.stop(when + 0.22);
+
+      if (loud) {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(140, when);
+        osc.frequency.exponentialRampToValueAtTime(55, when + 0.12);
+        og.gain.setValueAtTime(0.0001, when);
+        og.gain.exponentialRampToValueAtTime(0.16, when + 0.008);
+        og.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
+        osc.connect(og);
+        og.connect(ctx.destination);
+        osc.start(when);
+        osc.stop(when + 0.18);
+      }
+    }
+
+    function playFirecrackers(intensity) {
+      if (!soundOn) return;
+      try {
+        const ctx = unlockAudio();
+        if (!ctx || ctx.state !== 'running') return;
+        const now = ctx.currentTime + 0.02;
+        const count = Math.round((mobile ? 9 : 14) * intensity);
+        let t = now;
+        for (let i = 0; i < count; i++) {
+          const loud = i === 0 || i === count - 1 || Math.random() < 0.18;
+          crackerPop(ctx, t, loud);
+          t += 0.045 + Math.random() * 0.11;
+        }
+      } catch (e) {}
+    }
+
+    ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, () => { if (soundOn) unlockAudio(); }, { once: true, passive: true });
+    });
+
+    const canvas = el('fx');
+    const ctx2d = canvas.getContext('2d');
+    const rockets = [];
+    const sparks = [];
+    const confetti = [];
+    let raf = 0;
+    let lastShot = 0;
+    let celebrateUntil = 0;
+    let ambientOn = true;
+
+    function resizeFx() {
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+      canvas.width = Math.floor(innerWidth * dpr);
+      canvas.height = Math.floor(innerHeight * dpr);
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function launchRocket() {
+      if (rockets.length > (mobile ? 3 : 5)) return;
+      rockets.push({
+        x: rand(innerWidth * 0.12, innerWidth * 0.88),
+        y: innerHeight + 8,
+        vx: rand(-0.6, 0.6),
+        vy: rand(-11.5, -8.2),
+        hue: rand(8, 52),
+        life: 0
+      });
+    }
+
+    function explode(x, y, hue) {
+      const n = mobile ? 26 : 42;
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n + rand(-0.08, 0.08);
+        const sp = rand(1.4, mobile ? 4.2 : 5.4);
+        sparks.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          life: 1,
+          decay: rand(0.012, 0.022),
+          hue: hue + rand(-12, 18),
+          size: rand(1.4, 2.6)
+        });
+      }
+    }
+
+    function burstConfetti(count) {
+      if (reduceMotion) return;
+      const colors = ['#f0c45c', '#ffe7a3', '#e23b3b', '#fff6e8', '#ff8a3d', '#c9a227'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: rand(0, innerWidth),
+          y: rand(-40, innerHeight * 0.2),
+          vx: rand(-1.4, 1.4),
+          vy: rand(1.6, 3.8),
+          w: rand(5, 9),
+          h: rand(8, 14),
+          rot: rand(0, Math.PI),
+          vr: rand(-0.18, 0.18),
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+      const cap = mobile ? 90 : 160;
+      if (confetti.length > cap) confetti.splice(0, confetti.length - cap);
+    }
+
+    function startCelebration(intensity) {
+      celebrating = true;
+      celebrateUntil = performance.now() + (reduceMotion ? 800 : 6500);
+      if (!reduceMotion) {
+        burstConfetti(Math.round((mobile ? 36 : 70) * intensity));
+        launchRocket();
+        launchRocket();
+      }
+    }
+
+    function drawFx(now) {
+      raf = requestAnimationFrame(drawFx);
+      if (document.hidden) return;
+      ctx2d.clearRect(0, 0, innerWidth, innerHeight);
+      if (reduceMotion) return;
+
+      const celebratingNow = now < celebrateUntil || stage === 3;
+      if (ambientOn && now - lastShot > (celebratingNow ? 520 : 1600)) {
+        launchRocket();
+        lastShot = now;
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.08;
+        r.life++;
+        ctx2d.fillStyle = 'hsla(' + r.hue + ',90%,70%,0.95)';
+        ctx2d.fillRect(r.x, r.y, 2.2, 8);
+        if (r.vy >= -1.2 || r.life > 70) {
+          explode(r.x, r.y, r.hue);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx2d.fillStyle = 'hsla(' + p.hue + ',95%,62%,' + p.life + ')';
+        ctx2d.beginPath();
+        ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx2d.fill();
+      }
+      const sparkCap = mobile ? 140 : 240;
+      if (sparks.length > sparkCap) sparks.splice(0, sparks.length - sparkCap);
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx + Math.sin(c.rot) * 0.4;
+        c.y += c.vy;
+        c.rot += c.vr;
+        c.life -= 0.004;
+        if (c.y > innerHeight + 20 || c.life <= 0) { confetti.splice(i, 1); continue; }
+        ctx2d.save();
+        ctx2d.translate(c.x, c.y);
+        ctx2d.rotate(c.rot);
+        ctx2d.globalAlpha = Math.max(0, c.life);
+        ctx2d.fillStyle = c.color;
+        ctx2d.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx2d.restore();
+      }
+      ctx2d.globalAlpha = 1;
+
+      if (celebrating && now >= celebrateUntil && stage !== 3) celebrating = false;
+    }
+
+    addEventListener('resize', resizeFx);
+    document.addEventListener('visibilitychange', () => {
+      ambientOn = !document.hidden;
+    });
+
+    resizeFx();
+    if (!reduceMotion) {
+      launchRocket();
+      raf = requestAnimationFrame(drawFx);
+    }
+
+    tickCountdown();
+    booted = true;
+    setInterval(tickCountdown, 250);
+  </script>
+</body>
+</html>
