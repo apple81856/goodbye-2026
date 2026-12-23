@@ -3,23 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>告別 2026 · Hello 2027</title>
-  <meta property="og:title" content="Goodbye 2026 · Hello 2027">
-  <meta name="description" content="把不開心留在今年，把希望帶往明天。Leave the weight behind. Carry hope into tomorrow.">
+  <title>告別 2026 · 輕裝進 2027</title>
+  <meta name="description" content="告別 2026，輕裝進 2027。把重量留在今年，把希望帶往下一章。Leave the weight behind. Carry hope into tomorrow.">
+  <meta name="theme-color" content="#050814">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="告別 2026 · 輕裝進 2027">
+  <meta property="og:description" content="告別 2026，輕裝進 2027。把重量留在今年，把希望帶往下一章。Leave the weight behind. Carry hope into tomorrow.">
+  <meta property="og:url" content="https://apple81856.github.io/goodbye-2026/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="告別 2026 · 輕裝進 2027">
+  <meta name="twitter:description" content="告別 2026，輕裝進 2027。把重量留在今年，把希望帶往下一章。Leave the weight behind. Carry hope into tomorrow.">
+  <link rel="canonical" href="https://apple81856.github.io/goodbye-2026/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050814'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='5' fill='none' stroke='%233df0ff' stroke-width='1.2'/%3E%3Cpath d='M8 21 L16 8 L24 21' fill='none' stroke='%23b56bff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='23' r='1.7' fill='%233df0ff'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg-deep: #3b0710;
-      --bg-mid: #7a1420;
-      --bg-glow: #b4232f;
-      --card: rgba(58, 8, 16, 0.82);
-      --card-border: rgba(240, 196, 92, 0.55);
-      --gold: #f0c45c;
-      --gold-soft: #ffe7a3;
-      --cream: #fff6e8;
-      --muted: #f3d7b0;
-      --ink: #3b0a10;
-      --input: rgba(255, 236, 196, 0.1);
-      --shadow: 0 18px 50px rgba(20, 2, 6, 0.45);
+      --bg: #050814;
+      --bg-2: #0a1024;
+      --panel: rgba(8, 14, 32, 0.78);
+      --line: rgba(61, 240, 255, 0.42);
+      --line-soft: rgba(61, 240, 255, 0.18);
+      --cyan: #3df0ff;
+      --cyan-soft: #9af7ff;
+      --purple: #b56bff;
+      --purple-soft: #d7b4ff;
+      --ink: #e8f6ff;
+      --muted: #9bb0c9;
+      --input: rgba(61, 240, 255, 0.06);
+      --shadow: 0 0 0 1px rgba(181, 107, 255, 0.18), 0 18px 50px rgba(0, 0, 0, 0.45);
+      --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -28,7 +39,7 @@
 
     body {
       margin: 0;
-      color: var(--cream);
+      color: var(--ink);
       font: 18px/1.6 system-ui, "Noto Sans TC", "PingFang TC", sans-serif;
       min-height: 100dvh;
       display: grid;
@@ -36,16 +47,64 @@
       text-align: center;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 50% -10%, #d4453a 0%, transparent 46%),
-        radial-gradient(ellipse at 80% 110%, #8a1c24 0%, transparent 42%),
-        linear-gradient(165deg, var(--bg-mid), var(--bg-deep) 58%, #22050a);
+        radial-gradient(ellipse at 50% -8%, rgba(61, 240, 255, 0.16) 0%, transparent 42%),
+        radial-gradient(ellipse at 88% 108%, rgba(181, 107, 255, 0.18) 0%, transparent 40%),
+        linear-gradient(165deg, #0b1430, var(--bg) 52%, #03050c);
     }
 
     body.celebrate {
       background:
-        radial-gradient(ellipse at 50% 0%, #e8b84a 0%, transparent 38%),
-        radial-gradient(ellipse at 20% 100%, #c4333a 0%, transparent 40%),
-        linear-gradient(165deg, #9a1d28, #4a0b14 55%, #2a060c);
+        radial-gradient(ellipse at 50% 0%, rgba(61, 240, 255, 0.28) 0%, transparent 38%),
+        radial-gradient(ellipse at 18% 100%, rgba(181, 107, 255, 0.28) 0%, transparent 42%),
+        linear-gradient(165deg, #101a3c, #070b18 55%, #04060e);
+    }
+
+    body.warp .card {
+      box-shadow:
+        0 0 0 1px rgba(61, 240, 255, 0.7),
+        0 0 42px rgba(61, 240, 255, 0.28),
+        0 0 80px rgba(181, 107, 255, 0.22);
+    }
+
+    .grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(61, 240, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(61, 240, 255, 0.055) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 0 1px,
+        transparent 1px 4px
+      );
+      mix-blend-mode: overlay;
+      opacity: 0.55;
+    }
+
+    .scanlines::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 18%;
+      background: linear-gradient(to bottom, transparent, rgba(61, 240, 255, 0.08), transparent);
+      animation: scan 7.5s linear infinite;
+    }
+
+    @keyframes scan {
+      from { top: -20%; }
+      to { top: 110%; }
     }
 
     #fx {
@@ -54,94 +113,106 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 4;
+      z-index: 2;
     }
 
-    .lanterns {
+    .hud-frame {
       position: fixed;
-      inset: 0;
+      inset: 10px;
       pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
+      z-index: 3;
+      border: 1px solid rgba(61, 240, 255, 0.16);
     }
 
-    .lantern {
-      position: absolute;
-      top: -8px;
-      width: 28px;
-      height: 38px;
-      border-radius: 14px 14px 16px 16px;
-      background: radial-gradient(circle at 50% 40%, #ffdf8a, #d12b32 62%, #8d141c);
-      box-shadow: 0 0 18px rgba(240, 196, 92, 0.55);
-      animation: sway 4.8s ease-in-out infinite;
-    }
-
-    .lantern::before,
-    .lantern::after {
+    .hud-frame::before,
+    .hud-frame::after {
       content: "";
       position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--gold);
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--cyan);
     }
 
-    .lantern::before {
-      top: -10px;
-      width: 2px;
-      height: 12px;
+    .hud-frame::before {
+      top: -1px;
+      left: -1px;
+      border-right: 0;
+      border-bottom: 0;
     }
 
-    .lantern::after {
-      bottom: -10px;
-      width: 8px;
-      height: 10px;
-      border-radius: 0 0 4px 4px;
-      background: #c9a227;
-    }
-
-    .lantern:nth-child(1) { left: 6%; animation-delay: 0s; }
-    .lantern:nth-child(2) { left: 16%; top: 18px; animation-delay: .6s; width: 22px; height: 30px; }
-    .lantern:nth-child(3) { right: 6%; left: auto; top: 58px; animation-delay: 1.1s; }
-    .lantern:nth-child(4) { right: 16%; left: auto; top: 72px; animation-delay: 1.7s; width: 22px; height: 30px; }
-
-    @keyframes sway {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(6deg); }
+    .hud-frame::after {
+      right: -1px;
+      bottom: -1px;
+      border-left: 0;
+      border-top: 0;
     }
 
     .topbar {
       position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 5;
+      top: 18px;
+      right: 18px;
+      z-index: 7;
     }
 
     main {
       position: relative;
-      z-index: 3;
-      width: min(94%, 620px);
-      padding: 56px 0 28px;
+      z-index: 4;
+      width: min(94%, 640px);
+      padding: 64px 0 28px;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 4px;
       padding: 22px 18px 18px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(14px);
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--purple);
+      pointer-events: none;
+    }
+
+    .card::before {
+      top: -1px;
+      right: -1px;
+      border-left: 0;
+      border-bottom: 0;
+    }
+
+    .card::after {
+      left: -1px;
+      bottom: -1px;
+      border-right: 0;
+      border-top: 0;
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--cyan);
+      font: 12px/1.4 var(--mono);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
     }
 
     h1 {
-      font-size: clamp(36px, 9vw, 68px);
-      line-height: 1.1;
-      color: var(--gold-soft);
+      font-size: clamp(34px, 8.4vw, 62px);
+      line-height: 1.12;
+      color: var(--cyan-soft);
       margin: 8px 0 12px;
-      text-shadow: 0 2px 18px rgba(240, 196, 92, 0.28);
+      text-shadow: 0 0 22px rgba(61, 240, 255, 0.28);
     }
 
     h2 {
-      color: var(--gold-soft);
+      color: var(--cyan-soft);
       margin: 8px 0;
     }
 
@@ -152,12 +223,6 @@
       color: var(--muted);
     }
 
-    .spark {
-      color: var(--gold);
-      letter-spacing: 10px;
-      margin: 0 0 8px;
-    }
-
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -166,34 +231,41 @@
     }
 
     .countdown div {
-      background: rgba(240, 196, 92, 0.12);
-      border: 1px solid rgba(240, 196, 92, 0.38);
-      border-radius: 14px;
+      background: rgba(61, 240, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      border-radius: 2px;
       padding: 8px 4px;
+      box-shadow: inset 0 0 18px rgba(61, 240, 255, 0.05);
     }
 
     .countdown b {
       display: block;
-      font-size: clamp(22px, 6vw, 32px);
-      color: var(--gold-soft);
+      font: 700 clamp(22px, 6vw, 32px)/1.2 var(--mono);
+      color: var(--cyan-soft);
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 12px rgba(61, 240, 255, 0.35);
     }
 
     .countdown span {
       display: block;
-      font-size: 12px;
+      font: 11px/1.4 var(--mono);
       color: var(--muted);
       white-space: nowrap;
+      letter-spacing: 0.08em;
     }
 
-    #countdown-label { margin-bottom: 4px; }
+    #countdown-label {
+      margin-bottom: 4px;
+      font-family: var(--mono);
+      letter-spacing: 0.08em;
+    }
 
     button, a.share-x {
       display: inline-block;
-      border: 0;
-      border-radius: 30px;
-      background: linear-gradient(180deg, #ffe7a3, var(--gold));
+      border: 1px solid rgba(61, 240, 255, 0.7);
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(61, 240, 255, 0.22), rgba(181, 107, 255, 0.18));
       color: var(--ink);
       padding: 14px 22px;
       min-height: 48px;
@@ -202,13 +274,13 @@
       cursor: pointer;
       margin: 8px 6px;
       text-decoration: none;
-      box-shadow: 0 6px 16px rgba(80, 16, 12, 0.28);
+      box-shadow: 0 0 18px rgba(61, 240, 255, 0.12);
     }
 
     button.ghost, .topbar button {
       background: transparent;
-      color: var(--cream);
-      border: 1px solid rgba(255, 231, 163, 0.55);
+      color: var(--ink);
+      border: 1px solid var(--line);
       box-shadow: none;
       font-weight: 550;
     }
@@ -219,6 +291,7 @@
       min-height: 40px;
       font-size: 13px;
       white-space: nowrap;
+      font-family: var(--mono);
     }
 
     button:disabled {
@@ -229,74 +302,134 @@
     button:focus-visible,
     a.share-x:focus-visible,
     textarea:focus-visible {
-      outline: 3px solid var(--gold-soft);
+      outline: 2px solid var(--cyan);
       outline-offset: 3px;
     }
 
     textarea {
       width: 100%;
       min-height: 150px;
-      border-radius: 18px;
-      border: 1px solid rgba(240, 196, 92, 0.45);
+      border-radius: 2px;
+      border: 1px solid var(--line);
       background: var(--input);
-      color: var(--cream);
+      color: var(--ink);
       padding: 18px;
       font: inherit;
       resize: vertical;
     }
 
-    textarea::placeholder { color: #f0d2a8; }
+    textarea::placeholder { color: #7f96b0; }
 
-    .truck {
-      font-size: 80px;
-      display: inline-block;
-      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25));
+    .archive {
+      position: relative;
+      width: min(100%, 280px);
+      height: 120px;
+      margin: 12px auto 8px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(61, 240, 255, 0.08), rgba(181, 107, 255, 0.06));
+      overflow: hidden;
     }
 
-    .go { animation: drive 2.5s ease-in forwards; }
+    .archive-label {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font: 11px/1 var(--mono);
+      color: var(--cyan);
+      letter-spacing: 0.16em;
+    }
 
-    @keyframes drive {
-      to { transform: translateX(120vw); opacity: 0; }
+    .archive-bars {
+      position: absolute;
+      inset: 28px 12px 12px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .archive-bars i {
+      display: block;
+      height: 6px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      opacity: 0.7;
+      transform-origin: left center;
+    }
+
+    .archive-bars i:nth-child(1) { width: 86%; }
+    .archive-bars i:nth-child(2) { width: 64%; }
+    .archive-bars i:nth-child(3) { width: 92%; }
+    .archive-bars i:nth-child(4) { width: 48%; }
+
+    .archive.purge .archive-bars i {
+      animation: wipe 1.8s ease-in forwards;
+    }
+
+    .archive.purge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(61, 240, 255, 0.35), transparent);
+      animation: sweep 1.8s linear forwards;
+    }
+
+    @keyframes wipe {
+      to { transform: scaleX(0); opacity: 0; }
+    }
+
+    @keyframes sweep {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(100%); }
     }
 
     .footer-note { margin-top: 14px; }
 
+    #status {
+      min-height: 1.4em;
+      color: var(--cyan-soft);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
     [hidden] { display: none !important; }
 
     @media (max-width: 420px) {
-      main { width: min(96%, 620px); padding-top: 52px; }
-      .card { padding: 18px 12px 14px; border-radius: 22px; }
+      main { width: min(96%, 640px); padding-top: 58px; }
+      .card { padding: 18px 12px 14px; }
       button, a.share-x { width: calc(100% - 12px); margin: 8px 6px; }
+      .topbar { top: 14px; right: 12px; }
       .topbar button { width: auto; }
       .countdown { gap: 6px; }
-      .countdown span { font-size: 11px; }
+      .countdown span { font-size: 10px; }
+      .hud-frame { inset: 6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .lantern, .go { animation: none; }
+      .scanlines::after,
+      .archive.purge .archive-bars i,
+      .archive.purge::after { animation: none; }
     }
   </style>
 </head>
 <body>
+  <div class="grid" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <div class="lanterns" aria-hidden="true">
-    <i class="lantern"></i><i class="lantern"></i><i class="lantern"></i><i class="lantern"></i>
-  </div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="hud-frame" aria-hidden="true"></div>
   <div class="topbar">
     <button type="button" id="sound" aria-pressed="true">音效開 · Sound on</button>
   </div>
   <main>
     <div class="card">
-      <p class="spark" aria-hidden="true">✦　✧　✦</p>
+      <p class="kicker">SYS.2026 // FAREWELL PROTOCOL</p>
       <section id="s0">
-        <h1>告別 2026<br>Hello 2027</h1>
+        <h1>告別 2026<br>輕裝進 2027</h1>
         <p>把不開心留在今年，把希望帶往明天。<small>Leave the weight behind. Carry hope into tomorrow.</small></p>
         <small id="countdown-label">距離 2027 · Countdown to 2027</small>
         <div class="countdown" id="countdown" role="timer" aria-live="polite" aria-atomic="true">
-          <div><b id="cd-d">--</b><span>天 Days</span></div>
-          <div><b id="cd-h">--</b><span>時 Hrs</span></div>
-          <div><b id="cd-m">--</b><span>分 Min</span></div>
-          <div><b id="cd-s">--</b><span>秒 Sec</span></div>
+          <div><b id="cd-d">--</b><span>天 DAYS</span></div>
+          <div><b id="cd-h">--</b><span>時 HRS</span></div>
+          <div><b id="cd-m">--</b><span>分 MIN</span></div>
+          <div><b id="cd-s">--</b><span>秒 SEC</span></div>
         </div>
         <button type="button" onclick="show(1)">開始旅程 · Begin</button>
       </section>
@@ -305,20 +438,24 @@
         <p>What would you like to let go of?</p>
         <textarea id="note" maxlength="2000" placeholder="只寫給自己 · Just for yourself"></textarea>
         <small>文字不會上傳 · Your words stay private.</small>
-        <button type="button" onclick="show(2)">裝進垃圾車 · Let it go</button>
+        <button type="button" onclick="show(2)">寫入暫存 · Buffer</button>
       </section>
       <section id="s2" hidden>
         <h2>讓過去離開吧</h2>
-        <div class="truck" id="truck">🚛</div>
-        <div><button type="button" id="release" onclick="release()">送走 2026 · Release</button></div>
+        <p>封存並清除這一年的重量。<small>Archive the weight. Clear the buffer.</small></p>
+        <div class="archive" id="archive" aria-hidden="true">
+          <span class="archive-label">ARCHIVE_2026</span>
+          <div class="archive-bars"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div><button type="button" id="release" onclick="release()">封存 2026 · Archive</button></div>
       </section>
       <section id="s3" hidden>
         <h1>你好，2027！</h1>
-        <p>願你帶著希望，走向新的開始。<small>May your next chapter be filled with hope.</small></p>
+        <p>輕裝進 2027。<br>願你帶著希望，走向新的開始。<small>May your next chapter be filled with hope.</small></p>
         <button type="button" onclick="share()">分享給朋友 · Share</button>
         <a class="share-x" id="x" target="_blank" rel="noopener">分享至 X</a>
         <button type="button" class="ghost" onclick="show(0)">再走一次 · Restart</button>
-        <small id="status"></small>
+        <small id="status" role="status" aria-live="polite"></small>
       </section>
       <small class="footer-note">免費參加 · Free for everyone</small>
     </div>
@@ -328,13 +465,13 @@
     const NEW_YEAR = new Date(2027, 0, 1, 0, 0, 0, 0);
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mobile = matchMedia('(max-width: 720px)').matches || matchMedia('(pointer: coarse)').matches;
+    const PAGE_URL = 'https://apple81856.github.io/goodbye-2026/';
 
     let stage = 0;
     let releaseTimer = 0;
     let midnightHandled = false;
     let soundOn = true;
     let audioCtx = null;
-    let noiseBuf = null;
     let celebrating = false;
     let booted = false;
 
@@ -343,41 +480,58 @@
       for (let i = 0; i < 4; i++) el('s' + i).hidden = i !== n;
       if (n === 0) {
         clearTimeout(releaseTimer);
-        el('truck').classList.remove('go');
+        el('archive').classList.remove('purge');
         el('release').disabled = false;
-        document.body.classList.toggle('celebrate', Date.now() >= NEW_YEAR.getTime());
+        el('status').textContent = '';
+        const past = Date.now() >= NEW_YEAR.getTime();
+        document.body.classList.toggle('celebrate', past);
+        document.body.classList.toggle('warp', past);
       }
+      if (n === 1) playUiTone(520, 0.08, 0.05);
+      if (n === 2) playUiTone(640, 0.08, 0.05);
       if (n === 3) enterWelcome(false);
     }
 
     function enterWelcome(fromMidnight) {
       document.body.classList.add('celebrate');
+      document.body.classList.add('warp');
       startCelebration(fromMidnight ? 1 : 0.72);
-      playFirecrackers(fromMidnight ? 1 : 0.8);
+      playWarp(fromMidnight ? 1 : 0.78);
     }
 
     function release() {
       if (el('release').disabled) return;
       el('release').disabled = true;
       el('note').value = '';
-      el('truck').classList.add('go');
+      el('archive').classList.add('purge');
       unlockAudio();
-      playFirecrackers(0.55);
-      burstConfetti(mobile ? 28 : 46);
+      playArchive();
+      burstData(mobile ? 28 : 46);
       clearTimeout(releaseTimer);
-      releaseTimer = setTimeout(() => show(3), reduceMotion ? 400 : 2500);
+      releaseTimer = setTimeout(() => show(3), reduceMotion ? 400 : 2200);
     }
 
-    const msg = '告別 2026，迎接 2027！';
-    el('x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(location.href);
+    const msg = '告別 2026，輕裝進 2027。系統已就緒，下一章啟動。';
+    el('x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(location.href || PAGE_URL);
 
     async function share() {
+      el('status').textContent = '';
       try {
-        if (navigator.share) await navigator.share({ title: document.title, text: msg, url: location.href });
-        else {
-          await navigator.clipboard.writeText(location.href);
-          el('status').textContent = '已複製連結 · Link copied';
+        if (navigator.share) {
+          await navigator.share({ title: document.title, text: msg, url: location.href });
+          return;
         }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(location.href);
+        } else {
+          const input = document.createElement('input');
+          input.value = location.href;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          input.remove();
+        }
+        el('status').textContent = '已複製連結 · Link copied';
       } catch (e) {
         el('status').textContent = '請直接分享網址 · Share the page URL';
       }
@@ -396,7 +550,7 @@
       el('cd-m').textContent = pad(m);
       el('cd-s').textContent = pad(s);
       el('countdown-label').textContent = total === 0
-        ? '2027 新年快樂 · Happy New Year 2027'
+        ? '2027 已上線 · 2027 ONLINE'
         : '距離 2027 · Countdown to 2027';
     }
 
@@ -419,6 +573,7 @@
             midnightHandled = true;
             renderCountdown(0);
             document.body.classList.add('celebrate');
+            document.body.classList.add('warp');
           }
         } else {
           renderCountdown(0);
@@ -432,8 +587,10 @@
       soundOn = !soundOn;
       el('sound').setAttribute('aria-pressed', String(soundOn));
       el('sound').textContent = soundOn ? '音效開 · Sound on' : '音效關 · Sound off';
-      if (soundOn) unlockAudio();
-      else if (audioCtx) audioCtx.suspend().catch(() => {});
+      if (soundOn) {
+        unlockAudio();
+        playUiTone(740, 0.07, 0.05);
+      } else if (audioCtx) audioCtx.suspend().catch(() => {});
     };
 
     function unlockAudio() {
@@ -441,66 +598,83 @@
       if (!AC) return null;
       audioCtx = audioCtx || new AC();
       if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-      if (!noiseBuf) {
-        const len = Math.floor(audioCtx.sampleRate * 0.4);
-        noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const data = noiseBuf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-      }
       return audioCtx;
     }
 
-    function crackerPop(ctx, when, loud) {
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuf;
-      const hp = ctx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 700 + Math.random() * 500;
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.value = 1400 + Math.random() * 2400;
-      bp.Q.value = 0.85;
+    function tone(ctx, when, freq, dur, type, peak) {
+      const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      const peak = (loud ? 0.34 : 0.12 + Math.random() * 0.12);
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, when);
       gain.gain.setValueAtTime(0.0001, when);
-      gain.gain.exponentialRampToValueAtTime(peak, when + 0.003);
-      gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.05 + Math.random() * 0.09);
-      src.connect(hp);
-      hp.connect(bp);
-      bp.connect(gain);
+      gain.gain.exponentialRampToValueAtTime(peak, when + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      osc.connect(gain);
       gain.connect(ctx.destination);
-      src.start(when);
-      src.stop(when + 0.22);
-
-      if (loud) {
-        const osc = ctx.createOscillator();
-        const og = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(140, when);
-        osc.frequency.exponentialRampToValueAtTime(55, when + 0.12);
-        og.gain.setValueAtTime(0.0001, when);
-        og.gain.exponentialRampToValueAtTime(0.16, when + 0.008);
-        og.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
-        osc.connect(og);
-        og.connect(ctx.destination);
-        osc.start(when);
-        osc.stop(when + 0.18);
-      }
+      osc.start(when);
+      osc.stop(when + dur + 0.02);
     }
 
-    function playFirecrackers(intensity) {
+    function playUiTone(freq, dur, peak) {
+      if (!soundOn) return;
+      try {
+        const ctx = unlockAudio();
+        if (!ctx || ctx.state !== 'running') return;
+        tone(ctx, ctx.currentTime + 0.01, freq, dur, 'sine', peak);
+      } catch (e) {}
+    }
+
+    function playArchive() {
       if (!soundOn) return;
       try {
         const ctx = unlockAudio();
         if (!ctx || ctx.state !== 'running') return;
         const now = ctx.currentTime + 0.02;
-        const count = Math.round((mobile ? 9 : 14) * intensity);
-        let t = now;
-        for (let i = 0; i < count; i++) {
-          const loud = i === 0 || i === count - 1 || Math.random() < 0.18;
-          crackerPop(ctx, t, loud);
-          t += 0.045 + Math.random() * 0.11;
+        for (let i = 0; i < (mobile ? 6 : 9); i++) {
+          tone(ctx, now + i * 0.07, 420 + i * 55, 0.06, 'square', 0.035);
         }
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(70, now + 0.55);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, now);
+        filter.frequency.exponentialRampToValueAtTime(180, now + 0.55);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.58);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.62);
+      } catch (e) {}
+    }
+
+    function playWarp(intensity) {
+      if (!soundOn) return;
+      try {
+        const ctx = unlockAudio();
+        if (!ctx || ctx.state !== 'running') return;
+        const now = ctx.currentTime + 0.02;
+        const peak = 0.07 * intensity;
+        tone(ctx, now, 220, 0.7, 'sine', peak);
+        tone(ctx, now + 0.04, 330, 0.72, 'triangle', peak * 0.8);
+        tone(ctx, now + 0.08, 495, 0.8, 'sine', peak * 0.7);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(90, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.85);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045 * intensity, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.95);
       } catch (e) {}
     }
 
@@ -510,13 +684,13 @@
 
     const canvas = el('fx');
     const ctx2d = canvas.getContext('2d');
-    const rockets = [];
-    const sparks = [];
-    const confetti = [];
+    const stars = [];
+    const streams = [];
+    const packets = [];
     let raf = 0;
-    let lastShot = 0;
     let celebrateUntil = 0;
     let ambientOn = true;
+    let warp = 0;
 
     function resizeFx() {
       const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
@@ -525,128 +699,117 @@
       canvas.style.width = innerWidth + 'px';
       canvas.style.height = innerHeight + 'px';
       ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedField();
     }
 
     function rand(a, b) { return a + Math.random() * (b - a); }
 
-    function launchRocket() {
-      if (rockets.length > (mobile ? 3 : 5)) return;
-      rockets.push({
-        x: rand(innerWidth * 0.12, innerWidth * 0.88),
-        y: innerHeight + 8,
-        vx: rand(-0.6, 0.6),
-        vy: rand(-11.5, -8.2),
-        hue: rand(8, 52),
-        life: 0
-      });
-    }
-
-    function explode(x, y, hue) {
-      const n = mobile ? 26 : 42;
-      for (let i = 0; i < n; i++) {
-        const a = (Math.PI * 2 * i) / n + rand(-0.08, 0.08);
-        const sp = rand(1.4, mobile ? 4.2 : 5.4);
-        sparks.push({
-          x, y,
-          vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp,
-          life: 1,
-          decay: rand(0.012, 0.022),
-          hue: hue + rand(-12, 18),
-          size: rand(1.4, 2.6)
-        });
-      }
-    }
-
-    function burstConfetti(count) {
-      if (reduceMotion) return;
-      const colors = ['#f0c45c', '#ffe7a3', '#e23b3b', '#fff6e8', '#ff8a3d', '#c9a227'];
-      for (let i = 0; i < count; i++) {
-        confetti.push({
+    function seedField() {
+      stars.length = 0;
+      streams.length = 0;
+      const starCount = mobile ? 48 : 90;
+      const streamCount = mobile ? 10 : 18;
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
           x: rand(0, innerWidth),
-          y: rand(-40, innerHeight * 0.2),
-          vx: rand(-1.4, 1.4),
-          vy: rand(1.6, 3.8),
-          w: rand(5, 9),
-          h: rand(8, 14),
-          rot: rand(0, Math.PI),
-          vr: rand(-0.18, 0.18),
-          color: colors[i % colors.length],
-          life: 1
+          y: rand(0, innerHeight),
+          z: rand(0.2, 1),
+          vx: rand(-0.08, 0.08),
+          vy: rand(0.04, 0.18)
         });
       }
-      const cap = mobile ? 90 : 160;
-      if (confetti.length > cap) confetti.splice(0, confetti.length - cap);
+      for (let i = 0; i < streamCount; i++) {
+        streams.push({
+          x: rand(0, innerWidth),
+          y: rand(-innerHeight, innerHeight),
+          speed: rand(1.2, 3.4),
+          len: rand(18, 70),
+          hue: Math.random() < 0.72 ? 186 : 274,
+          alpha: rand(0.18, 0.5)
+        });
+      }
+    }
+
+    function burstData(count) {
+      if (reduceMotion) return;
+      for (let i = 0; i < count; i++) {
+        packets.push({
+          x: innerWidth * 0.5 + rand(-80, 80),
+          y: innerHeight * 0.48 + rand(-30, 30),
+          vx: rand(-2.4, 2.4),
+          vy: rand(-3.2, -0.4),
+          life: 1,
+          hue: Math.random() < 0.6 ? 186 : 274,
+          glyph: Math.random() < 0.5 ? '0' : '1'
+        });
+      }
+      const cap = mobile ? 80 : 140;
+      if (packets.length > cap) packets.splice(0, packets.length - cap);
     }
 
     function startCelebration(intensity) {
       celebrating = true;
+      warp = intensity;
       celebrateUntil = performance.now() + (reduceMotion ? 800 : 6500);
-      if (!reduceMotion) {
-        burstConfetti(Math.round((mobile ? 36 : 70) * intensity));
-        launchRocket();
-        launchRocket();
-      }
+      if (!reduceMotion) burstData(Math.round((mobile ? 36 : 70) * intensity));
     }
 
     function drawFx(now) {
       raf = requestAnimationFrame(drawFx);
-      if (document.hidden) return;
+      if (document.hidden || !ctx2d) return;
       ctx2d.clearRect(0, 0, innerWidth, innerHeight);
       if (reduceMotion) return;
 
       const celebratingNow = now < celebrateUntil || stage === 3;
-      if (ambientOn && now - lastShot > (celebratingNow ? 520 : 1600)) {
-        launchRocket();
-        lastShot = now;
+      if (celebratingNow) warp = Math.min(1, warp + 0.01);
+      else warp = Math.max(0, warp - 0.02);
+
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const speed = 1 + warp * 8 * s.z;
+        s.x += s.vx * speed;
+        s.y += s.vy * speed;
+        if (s.y > innerHeight + 4) { s.y = -4; s.x = rand(0, innerWidth); }
+        if (s.x < -4) s.x = innerWidth + 4;
+        if (s.x > innerWidth + 4) s.x = -4;
+        const trail = 2 + warp * 18 * s.z;
+        ctx2d.strokeStyle = 'rgba(154, 247, 255,' + (0.18 + s.z * 0.45) + ')';
+        ctx2d.lineWidth = s.z * 1.4;
+        ctx2d.beginPath();
+        ctx2d.moveTo(s.x, s.y);
+        ctx2d.lineTo(s.x - s.vx * trail * 8, s.y - trail);
+        ctx2d.stroke();
       }
 
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.x += r.vx;
-        r.y += r.vy;
-        r.vy += 0.08;
-        r.life++;
-        ctx2d.fillStyle = 'hsla(' + r.hue + ',90%,70%,0.95)';
-        ctx2d.fillRect(r.x, r.y, 2.2, 8);
-        if (r.vy >= -1.2 || r.life > 70) {
-          explode(r.x, r.y, r.hue);
-          rockets.splice(i, 1);
+      for (let i = 0; i < streams.length; i++) {
+        const st = streams[i];
+        st.y += st.speed * (1 + warp * 2.2);
+        if (st.y - st.len > innerHeight) {
+          st.y = -st.len;
+          st.x = rand(0, innerWidth);
         }
+        const grad = ctx2d.createLinearGradient(st.x, st.y - st.len, st.x, st.y);
+        grad.addColorStop(0, 'hsla(' + st.hue + ',100%,70%,0)');
+        grad.addColorStop(1, 'hsla(' + st.hue + ',100%,70%,' + st.alpha + ')');
+        ctx2d.strokeStyle = grad;
+        ctx2d.lineWidth = 1.2;
+        ctx2d.beginPath();
+        ctx2d.moveTo(st.x, st.y - st.len);
+        ctx2d.lineTo(st.x, st.y);
+        ctx2d.stroke();
       }
 
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
+      ctx2d.font = '11px ui-monospace, monospace';
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.035;
-        p.vx *= 0.985;
-        p.life -= p.decay;
-        if (p.life <= 0) { sparks.splice(i, 1); continue; }
-        ctx2d.fillStyle = 'hsla(' + p.hue + ',95%,62%,' + p.life + ')';
-        ctx2d.beginPath();
-        ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx2d.fill();
+        p.vy += 0.03;
+        p.life -= 0.012;
+        if (p.life <= 0) { packets.splice(i, 1); continue; }
+        ctx2d.fillStyle = 'hsla(' + p.hue + ',100%,72%,' + p.life + ')';
+        ctx2d.fillText(p.glyph, p.x, p.y);
       }
-      const sparkCap = mobile ? 140 : 240;
-      if (sparks.length > sparkCap) sparks.splice(0, sparks.length - sparkCap);
-
-      for (let i = confetti.length - 1; i >= 0; i--) {
-        const c = confetti[i];
-        c.x += c.vx + Math.sin(c.rot) * 0.4;
-        c.y += c.vy;
-        c.rot += c.vr;
-        c.life -= 0.004;
-        if (c.y > innerHeight + 20 || c.life <= 0) { confetti.splice(i, 1); continue; }
-        ctx2d.save();
-        ctx2d.translate(c.x, c.y);
-        ctx2d.rotate(c.rot);
-        ctx2d.globalAlpha = Math.max(0, c.life);
-        ctx2d.fillStyle = c.color;
-        ctx2d.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-        ctx2d.restore();
-      }
-      ctx2d.globalAlpha = 1;
 
       if (celebrating && now >= celebrateUntil && stage !== 3) celebrating = false;
     }
@@ -654,13 +817,11 @@
     addEventListener('resize', resizeFx);
     document.addEventListener('visibilitychange', () => {
       ambientOn = !document.hidden;
+      if (ambientOn && !reduceMotion && !raf) raf = requestAnimationFrame(drawFx);
     });
 
     resizeFx();
-    if (!reduceMotion) {
-      launchRocket();
-      raf = requestAnimationFrame(drawFx);
-    }
+    if (!reduceMotion && ctx2d) raf = requestAnimationFrame(drawFx);
 
     tickCountdown();
     booted = true;
