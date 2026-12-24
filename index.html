@@ -301,7 +301,8 @@
 
     button:focus-visible,
     a.share-x:focus-visible,
-    textarea:focus-visible {
+    textarea:focus-visible,
+    input:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 3px;
     }
@@ -319,6 +320,31 @@
     }
 
     textarea::placeholder { color: #7f96b0; }
+
+    .blessing-field {
+      margin: 12px 0 2px;
+    }
+
+    .blessing-field label {
+      display: block;
+      margin: 0 0 6px;
+      color: var(--muted);
+      font: 12px/1.4 var(--mono);
+      letter-spacing: 0.06em;
+    }
+
+    #blessing {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--input);
+      color: var(--ink);
+      padding: 12px 14px;
+      font: inherit;
+    }
+
+    #blessing::placeholder { color: #7f96b0; }
 
     .archive {
       position: relative;
@@ -452,6 +478,11 @@
       <section id="s3" hidden>
         <h1>你好，2027！</h1>
         <p>輕裝進 2027。<br>願你帶著希望，走向新的開始。<small>May your next chapter be filled with hope.</small></p>
+        <div class="blessing-field">
+          <label for="blessing">自訂寄語（選填） · Optional note</label>
+          <input id="blessing" type="text" maxlength="80" autocomplete="off" placeholder="寫一句想分享的話 · A line to share">
+        </div>
+        <button type="button" id="make-card" onclick="generateShareCard()">生成小卡 · Share card</button>
         <button type="button" onclick="share()">分享給朋友 · Share</button>
         <a class="share-x" id="x" target="_blank" rel="noopener">分享至 X</a>
         <button type="button" class="ghost" onclick="show(0)">再走一次 · Restart</button>
@@ -483,6 +514,8 @@
         el('archive').classList.remove('purge');
         el('release').disabled = false;
         el('status').textContent = '';
+        el('blessing').value = '';
+        el('make-card').disabled = false;
         const past = Date.now() >= NEW_YEAR.getTime();
         document.body.classList.toggle('celebrate', past);
         document.body.classList.toggle('warp', past);
@@ -534,6 +567,302 @@
         el('status').textContent = '已複製連結 · Link copied';
       } catch (e) {
         el('status').textContent = '請直接分享網址 · Share the page URL';
+      }
+    }
+
+    const CARD_SIZE = 1080;
+    const CARD_FILE = 'goodbye-2026-card.png';
+    const CARD_URL = 'apple81856.github.io/goodbye-2026';
+    const CARD_FONT = '"Noto Sans TC","PingFang TC","Hiragino Sans CNS","Microsoft JhengHei","WenQuanYi Micro Hei","Droid Sans Fallback",sans-serif';
+
+    function cardRand(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function wrapCardText(ctx, text, maxWidth) {
+      const tokens = [];
+      let latin = '';
+      for (const ch of text) {
+        if (/[A-Za-z0-9]/.test(ch)) {
+          latin += ch;
+        } else {
+          if (latin) { tokens.push(latin); latin = ''; }
+          tokens.push(ch);
+        }
+      }
+      if (latin) tokens.push(latin);
+
+      const lines = [];
+      let line = '';
+      for (const token of tokens) {
+        const next = line + token;
+        if (line && ctx.measureText(next).width > maxWidth) {
+          lines.push(line.trim());
+          line = token === ' ' ? '' : token;
+        } else {
+          line = next;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      return lines;
+    }
+
+    function drawGoldCorner(ctx, x, y, dx, dy, len) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + dy * len);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + dx * len, y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x + dx * 10, y + dy * 10, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawFirework(ctx, x, y, radius, rays, rand) {
+      ctx.save();
+      ctx.translate(x, y);
+      for (let i = 0; i < rays; i++) {
+        const angle = (Math.PI * 2 * i) / rays + rand() * 0.08;
+        const len = radius * (0.62 + rand() * 0.38);
+        ctx.strokeStyle = 'rgba(255, 220, 140,' + (0.28 + rand() * 0.4) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * 8, Math.sin(angle) * 8);
+        ctx.lineTo(Math.cos(angle) * len, Math.sin(angle) * len);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 236, 180,' + (0.55 + rand() * 0.4) + ')';
+        ctx.beginPath();
+        ctx.arc(Math.cos(angle) * len, Math.sin(angle) * len, 2.2 + rand() * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255, 244, 210, 0.9)';
+      ctx.beginPath();
+      ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawShareCard(ctx, note) {
+      const W = CARD_SIZE;
+      const H = CARD_SIZE;
+      const hasNote = Boolean(note);
+      const rand = cardRand(2027);
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#7c1218');
+      bg.addColorStop(0.42, '#a31822');
+      bg.addColorStop(1, '#4a090e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = ctx.createRadialGradient(540, 390, 30, 540, 520, 640);
+      glow.addColorStop(0, 'rgba(255, 196, 96, 0.26)');
+      glow.addColorStop(0.5, 'rgba(176, 28, 34, 0.08)');
+      glow.addColorStop(1, 'rgba(36, 4, 8, 0.5)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      for (let i = 0; i < 70; i++) {
+        const x = rand() * W;
+        const y = rand() * H;
+        const r = 0.8 + rand() * 2.1;
+        ctx.fillStyle = 'rgba(255, 226, 150,' + (0.18 + rand() * 0.55) + ')';
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      drawFirework(ctx, 168, 176, 92, 16, rand);
+      drawFirework(ctx, 918, 188, 78, 14, rand);
+      drawFirework(ctx, 128, 918, 58, 12, rand);
+      drawFirework(ctx, 952, 910, 64, 14, rand);
+
+      ctx.strokeStyle = 'rgba(246, 210, 122, 0.92)';
+      ctx.fillStyle = '#f6d27a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(46, 46, W - 92, H - 92);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255, 232, 176, 0.55)';
+      ctx.strokeRect(62, 62, W - 124, H - 124);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#f3d48a';
+      drawGoldCorner(ctx, 46, 46, 1, 1, 54);
+      drawGoldCorner(ctx, W - 46, 46, -1, 1, 54);
+      drawGoldCorner(ctx, 46, H - 46, 1, -1, 54);
+      drawGoldCorner(ctx, W - 46, H - 46, -1, -1, 54);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.fillStyle = '#f6d27a';
+      ctx.font = '600 28px ' + CARD_FONT;
+      ctx.fillText('新年快樂  ·  HAPPY NEW YEAR', 540, 148);
+
+      ctx.fillStyle = '#fff4d4';
+      ctx.shadowColor = 'rgba(70, 8, 8, 0.5)';
+      ctx.shadowBlur = 16;
+      ctx.font = '700 74px ' + CARD_FONT;
+      const titleY = hasNote ? 248 : 276;
+      ctx.fillText('告別 2026', 540, titleY);
+      ctx.fillText('輕裝進 2027', 540, titleY + 90);
+      ctx.shadowBlur = 0;
+
+      const badgeY = hasNote ? 430 : 468;
+      const badgeW = 760;
+      const badgeH = 132;
+      const badgeX = (W - badgeW) / 2;
+      ctx.fillStyle = 'rgba(62, 8, 12, 0.42)';
+      ctx.strokeStyle = 'rgba(246, 210, 122, 0.85)';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      const units = [
+        ['00', '天 DAYS'],
+        ['00', '時 HRS'],
+        ['00', '分 MIN'],
+        ['00', '秒 SEC']
+      ];
+      units.forEach((unit, i) => {
+        const cx = badgeX + 95 + i * 190;
+        ctx.fillStyle = '#fff6dc';
+        ctx.font = '700 52px ' + CARD_FONT;
+        ctx.fillText(unit[0], cx, badgeY + 52);
+        ctx.fillStyle = '#f0d59a';
+        ctx.font = '500 20px ' + CARD_FONT;
+        ctx.fillText(unit[1], cx, badgeY + 98);
+        if (i < 3) {
+          ctx.fillStyle = 'rgba(246, 210, 122, 0.8)';
+          ctx.font = '700 36px ' + CARD_FONT;
+          ctx.fillText(':', cx + 95, badgeY + 50);
+        }
+      });
+
+      ctx.fillStyle = '#f6d27a';
+      ctx.font = '600 34px ' + CARD_FONT;
+      ctx.fillText('2026  →  2027', 540, badgeY + 176);
+
+      if (hasNote) {
+        ctx.font = '500 34px ' + CARD_FONT;
+        let lines = wrapCardText(ctx, note, 700);
+        if (lines.length > 4) {
+          lines = lines.slice(0, 4);
+          const last = lines[3];
+          lines[3] = last.length > 1 ? last.slice(0, -1) + '…' : '…';
+        }
+        const boxH = 56 + lines.length * 48;
+        const boxY = 700;
+        ctx.fillStyle = 'rgba(62, 8, 12, 0.38)';
+        ctx.strokeStyle = 'rgba(246, 210, 122, 0.7)';
+        ctx.lineWidth = 1.4;
+        roundRect(ctx, 150, boxY, 780, boxH, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fff4d4';
+        lines.forEach((line, i) => {
+          ctx.fillText(line, 540, boxY + 40 + i * 48);
+        });
+      } else {
+        ctx.strokeStyle = 'rgba(246, 210, 122, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(340, 724);
+        ctx.lineTo(740, 724);
+        ctx.stroke();
+        ctx.fillStyle = '#ffe9b8';
+        ctx.font = '500 34px ' + CARD_FONT;
+        ctx.fillText('把希望帶往下一章', 540, 784);
+        ctx.fillStyle = '#f0d59a';
+        ctx.font = '400 24px ' + CARD_FONT;
+        ctx.fillText('Carry hope into tomorrow.', 540, 832);
+      }
+
+      ctx.fillStyle = 'rgba(255, 236, 190, 0.95)';
+      ctx.font = '500 26px ' + CARD_FONT;
+      ctx.fillText(CARD_URL, 540, 990);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function canvasToPngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('png')), 'image/png');
+      });
+    }
+
+    function downloadCard(blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = CARD_FILE;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function generateShareCard() {
+      const btn = el('make-card');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      el('status').textContent = '正在生成小卡 · Creating card';
+      try {
+        if (document.fonts && document.fonts.status !== 'loaded') {
+          await document.fonts.ready;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = CARD_SIZE;
+        canvas.height = CARD_SIZE;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('canvas');
+        drawShareCard(ctx, (el('blessing').value || '').trim());
+        const blob = await canvasToPngBlob(canvas);
+        const file = new File([blob], CARD_FILE, { type: 'image/png' });
+        const shareData = {
+          files: [file],
+          title: document.title,
+          text: '告別 2026，輕裝進 2027。'
+        };
+        const canShareFile = Boolean(
+          navigator.share &&
+          navigator.canShare &&
+          navigator.canShare(shareData)
+        );
+        if (canShareFile) {
+          try {
+            await navigator.share(shareData);
+            el('status').textContent = '已開啟分享 · Share sheet opened';
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              el('status').textContent = '';
+              return;
+            }
+          }
+        }
+        downloadCard(blob);
+        el('status').textContent = '已下載 goodbye-2026-card.png · Card downloaded';
+      } catch (err) {
+        el('status').textContent = '小卡生成失敗 · Could not create card';
+      } finally {
+        btn.disabled = false;
       }
     }
 
